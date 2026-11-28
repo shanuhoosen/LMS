@@ -63,7 +63,10 @@ export async function fulfilOrder(orderId: string) {
   if (order.status === "PAID") return order;
 
   return db.$transaction(async (tx) => {
-    const paid = await tx.order.update({ where: { id: orderId }, data: { status: "PAID", paidAt: new Date() } });
+    // Atomic claim: only one concurrent caller can flip the order to PAID and grant access.
+    const claimed = await tx.order.updateMany({ where: { id: orderId, status: { not: "PAID" } }, data: { status: "PAID", paidAt: new Date() } });
+    if (claimed.count === 0) return tx.order.findUniqueOrThrow({ where: { id: orderId } });
+    const paid = await tx.order.findUniqueOrThrow({ where: { id: orderId } });
     const addMonths = (m: number) => { const d = new Date(); d.setMonth(d.getMonth() + m); return d; };
 
     if (order.product === "COURSE" && order.courseSlug) {

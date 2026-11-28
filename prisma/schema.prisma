@@ -99,7 +99,7 @@ model Order {
   currency     String        @default("ZAR")
   couponCode   String?
   status       String        @default("PENDING") // PENDING | PAID | FAILED | CANCELLED | REFUNDED
-  provider     String        // mock | payfast
+  provider     String        // mock | payfast | coupon (zero-total)
   providerRef  String?
   createdAt    DateTime      @default(now())
   paidAt       DateTime?
