@@ -1,0 +1,183 @@
+// Acumen Academy data model.
+// SQLite in dev; switch provider to "postgresql" for production.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String
+  passwordHash  String
+  role          String    @default("LEARNER") // LEARNER | ADMIN
+  marketingOptIn Boolean  @default(false)
+  createdAt     DateTime  @default(now())
+  lastLoginAt   DateTime?
+
+  entitlements  Entitlement[]
+  orders        Order[]
+  progress      LessonProgress[]
+  quizAttempts  QuizAttempt[]
+  certificates  Certificate[]
+  memberships   Membership[]
+  notes         Note[]
+  resetTokens   PasswordResetToken[]
+  ownedOrgs     Organization[] @relation("OrgOwner")
+}
+
+model PasswordResetToken {
+  token     String    @id
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+// A team/company account that buys seats of All-Access.
+model Organization {
+  id          String       @id @default(cuid())
+  name        String
+  ownerId     String
+  owner       User         @relation("OrgOwner", fields: [ownerId], references: [id])
+  seats       Int          @default(0)
+  expiresAt   DateTime?
+  createdAt   DateTime     @default(now())
+  memberships Membership[]
+  orders      Order[]
+}
+
+model Membership {
+  id          String       @id @default(cuid())
+  orgId       String
+  org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email       String
+  role        String       @default("MEMBER") // OWNER | MANAGER | MEMBER
+  status      String       @default("INVITED") // INVITED | ACTIVE | REMOVED
+  inviteToken String?      @unique
+  createdAt   DateTime     @default(now())
+  joinedAt    DateTime?
+
+  @@unique([orgId, email])
+}
+
+// What a user can access. Course access is granted by an entitlement OR an active org membership.
+model Entitlement {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind       String    // COURSE | ALL_ACCESS
+  courseSlug String?
+  expiresAt  DateTime? // null = lifetime
+  source     String    // ORDER | ADMIN | PROMO
+  orderId    String?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Order {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  orgId        String?
+  org          Organization? @relation(fields: [orgId], references: [id])
+  product      String        // COURSE | ALL_ACCESS | TEAM
+  courseSlug   String?
+  seats        Int?
+  orgName      String?
+  subtotalCents Int
+  discountCents Int          @default(0)
+  amountCents  Int
+  currency     String        @default("ZAR")
+  couponCode   String?
+  status       String        @default("PENDING") // PENDING | PAID | FAILED | CANCELLED | REFUNDED
+  provider     String        // mock | payfast
+  providerRef  String?
+  createdAt    DateTime      @default(now())
+  paidAt       DateTime?
+
+  @@index([userId])
+  @@index([status])
+}
+
+model Coupon {
+  code           String    @id // stored uppercase
+  percentOff     Int       // 1-100
+  maxRedemptions Int?
+  redemptions    Int       @default(0)
+  expiresAt      DateTime?
+  active         Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseSlug  String
+  lessonId    String
+  completedAt DateTime @default(now())
+
+  @@unique([userId, courseSlug, lessonId])
+}
+
+model QuizAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseSlug  String
+  quizId      String   // module id, or "final"
+  score       Int
+  total       Int
+  passed      Boolean
+  answersJson String
+  createdAt   DateTime @default(now())
+
+  @@index([userId, courseSlug])
+}
+
+model Certificate {
+  id          String   @id // public verification code, e.g. AA-7K3P-9QX2
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseSlug  String
+  learnerName String
+  scorePct    Int
+  issuedAt    DateTime @default(now())
+
+  @@unique([userId, courseSlug])
+}
+
+// Private reflection notes learners write against reflection prompts in lessons.
+model Note {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseSlug String
+  lessonId   String
+  blockKey   String
+  body       String
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, courseSlug, lessonId, blockKey])
+}
+
+// Inbound leads: team enquiries, contact form, newsletter.
+model Lead {
+  id        String   @id @default(cuid())
+  kind      String   // TEAM_ENQUIRY | CONTACT | NEWSLETTER
+  name      String?
+  email     String
+  company   String?
+  teamSize  Int?
+  message   String?
+  createdAt DateTime @default(now())
+}
