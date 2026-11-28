@@ -52,7 +52,7 @@ export function HeroVisual() {
       </div>
 
       {/* Floating chips */}
-      <div className="absolute -left-3 bottom-8 hidden items-center gap-2 rounded-xl border border-white/10 bg-white/95 px-3 py-2 text-xs font-semibold text-ink-900 shadow-xl sm:flex lg:-left-10">
+      <div className="absolute -left-3 -bottom-14 z-10 hidden items-center gap-2 rounded-xl border border-white/10 bg-white/95 px-3 py-2 text-xs font-semibold text-ink-900 shadow-xl sm:flex lg:-left-10">
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-100 text-brand-700"><Award className="h-4 w-4" /></span>
         Certificate earned
       </div>
