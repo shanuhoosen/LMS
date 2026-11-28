@@ -28,6 +28,7 @@ export const pricing = {
   /** Lessons a visitor may open without buying (by index in course, 0-based, first module only). */
   freePreviewLessons: 1,
   refundDays: 14,
+  vatNote: "All prices are in South African rand and include VAT where applicable.",
 } as const;
 
 export function formatZar(cents: number): string {
