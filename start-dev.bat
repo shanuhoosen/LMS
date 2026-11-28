@@ -9,8 +9,8 @@ if errorlevel 1 (
   pause & exit /b 1
 )
 
-rem --- Pick a free port, starting at 4100 (skips anything already in use, e.g. other apps on 3000) ---
-set PORT=4100
+rem --- Pick a free port, starting at 4329 (skips anything already in use, e.g. other apps on 3000) ---
+set PORT=4329
 :checkport
 netstat -ano | findstr /R /C:":%PORT% .*LISTENING" >nul
 if not errorlevel 1 (
