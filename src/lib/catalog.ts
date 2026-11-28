@@ -14,7 +14,10 @@ export function getCourse(slug: string): Course | null {
   if (!meta || !content) return null;
   const trackTitle = tracks.find((t) => t.id === meta.track)?.title ?? meta.track;
   const lessonCount = content.modules.reduce((n, m) => n + m.lessons.length, 0);
-  return { ...meta, ...content, slug, trackTitle, lessonCount };
+  // Honest duration: lesson minutes + ~10 min per module knowledge check + ~20 min final assessment.
+  const lessonMinutes = content.modules.reduce((n, m) => n + m.lessons.reduce((k, l) => k + l.minutes, 0), 0);
+  const hours = lessonCount > 0 ? Math.max(1, Math.round((lessonMinutes + content.modules.length * 10 + 20) / 60)) : meta.hours;
+  return { ...meta, ...content, slug, trackTitle, lessonCount, hours };
 }
 
 export function getTrack(id: string) {
