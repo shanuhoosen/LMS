@@ -72,7 +72,7 @@ export default function AboutPage() {
           <div className="mx-auto mt-14 grid max-w-5xl gap-6 sm:grid-cols-2">
             {[
               { icon: Scale, title: "Practical over academic", body: "No jargon for its own sake. We teach the concepts that change how you make decisions and how you're heard, with examples drawn from everyday business situations." },
-              { icon: Gauge, title: "Short and focused", body: "Most courses take two to three hours, split into lessons you can finish in a coffee break. Real progress without a week out of the office." },
+              { icon: Gauge, title: "Short and focused", body: "Most courses take three to four hours, split into lessons you can finish in a coffee break. Real progress without a week out of the office." },
               { icon: Smartphone, title: "Light and mobile-first", body: "Text-based, interactive lessons that load fast and use little data, so you can learn on your phone as easily as on a laptop." },
               { icon: Target, title: "Honest pricing", body: "Clear rand pricing, no subscriptions that renew without asking, and a money-back guarantee if a course isn't right for you." },
             ].map((d) => (

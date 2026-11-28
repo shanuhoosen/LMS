@@ -27,7 +27,7 @@ export function getFaqCategories(): FaqCategory[] {
         },
         {
           q: "How long does a course take?",
-          a: `Most courses take two to three hours in total. The whole catalogue is roughly ${s.hours} hours. Lessons are short enough to complete in a coffee break, and your progress is saved automatically.`,
+          a: `Most courses take three to four hours in total. The whole catalogue is roughly ${s.hours} hours. Lessons are short enough to complete in a coffee break, and your progress is saved automatically.`,
         },
         {
           q: "Where should I start?",
