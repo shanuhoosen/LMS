@@ -26,6 +26,10 @@ export const tracks: Track[] = [
   { id: "people", title: "Working with People", blurb: "Negotiate, collaborate and handle conflict across the organisation.", icon: "Users" },
   { id: "execution", title: "Execution & Ownership", blurb: "Solve problems, deliver results and keep the customer at the centre.", icon: "Target" },
   { id: "leadership", title: "Growth & Leadership", blurb: "Build the judgement, adaptability and integrity to lead.", icon: "TrendingUp" },
+  { id: "founder-finance", title: "Finance for Founders", blurb: "Run the numbers yourself: cash, books, tax, pricing, budgets and funding.", icon: "Wallet" },
+  { id: "starting", title: "Starting a Business", blurb: "Validate the idea, set up the company properly and plan with purpose.", icon: "Rocket" },
+  { id: "growing", title: "Growing the Business", blurb: "Win customers, hire well and build systems that run without you.", icon: "Sprout" },
+  { id: "owner-mindset", title: "The Owner's Mindset", blurb: "Stay resilient and focused while carrying the weight of the business.", icon: "Brain" },
 ];
 
 export const courses: CourseMeta[] = [
@@ -62,6 +66,36 @@ export const courses: CourseMeta[] = [
   { slug: "adaptability-and-change", title: "Adaptability & Change", subtitle: "Handle ambiguity and organisational change", track: "leadership", level: "Intermediate", hours: 2 },
   { slug: "ethics-and-judgement", title: "Ethics & Judgement in Business", subtitle: "Integrity under commercial pressure", track: "leadership", level: "Intermediate", hours: 2 },
   { slug: "leading-with-business-acumen", title: "Leading with Business Acumen", subtitle: "Help your team connect their work to results", track: "leadership", level: "Advanced", hours: 3 },
+
+  // Finance for Founders
+  { slug: "cash-flow-survival", title: "Cash Flow Survival", subtitle: "Forecast, protect and grow the cash that keeps your business alive", track: "founder-finance", level: "Foundation", hours: 3, featured: true },
+  { slug: "bookkeeping-for-owners", title: "Bookkeeping for Owners", subtitle: "Keep clean books, reconcile the bank and work well with your accountant", track: "founder-finance", level: "Foundation", hours: 2 },
+  { slug: "getting-paid-working-capital", title: "Getting Paid: Working Capital", subtitle: "Invoicing, credit terms, collections and supplier terms", track: "founder-finance", level: "Foundation", hours: 2 },
+  { slug: "sa-tax-for-small-business", title: "SA Tax for Small Business", subtitle: "Income tax, provisional tax, VAT and payroll taxes without the panic", track: "founder-finance", level: "Foundation", hours: 3, featured: true },
+  { slug: "pricing-for-profit", title: "Pricing for Profit", subtitle: "Break-even, value pricing and the real cost of a discount", track: "founder-finance", level: "Intermediate", hours: 2 },
+  { slug: "budgeting-and-planning", title: "Budgeting & Planning", subtitle: "Build a budget, review it monthly and run the business by your numbers", track: "founder-finance", level: "Intermediate", hours: 2 },
+  { slug: "funding-your-business-sa", title: "Funding Your Business in SA", subtitle: "Bootstrapping, grants, investors and finance, and what funders look for", track: "founder-finance", level: "Intermediate", hours: 3, featured: true },
+  { slug: "building-a-financial-model", title: "Building a Financial Model", subtitle: "Revenue drivers, three-statement forecasts and scenarios", track: "founder-finance", level: "Advanced", hours: 3 },
+  { slug: "valuation-and-exit-basics", title: "Valuation & Exit Basics", subtitle: "What your business is worth, equity, dilution and exits", track: "founder-finance", level: "Advanced", hours: 2 },
+
+  // Starting a Business
+  { slug: "idea-to-validated-business", title: "From Idea to Validated Business", subtitle: "Test real demand before you spend real money", track: "starting", level: "Foundation", hours: 2, featured: true },
+  { slug: "structuring-and-registering", title: "Structuring & Registering Your Business", subtitle: "Sole proprietor or company, CIPC, shareholders and B-BBEE basics", track: "starting", level: "Foundation", hours: 2 },
+  { slug: "legal-essentials-for-owners", title: "Legal Essentials for Owners", subtitle: "Contracts, POPIA, consumer law and employment basics", track: "starting", level: "Foundation", hours: 2 },
+  { slug: "business-plan-that-gets-read", title: "A Business Plan That Gets Read", subtitle: "From a one-page plan to a funder-ready document", track: "starting", level: "Intermediate", hours: 2 },
+
+  // Growing the Business
+  { slug: "selling-for-founders", title: "Selling for Founders", subtitle: "Build a pipeline, run discovery and close without being pushy", track: "growing", level: "Foundation", hours: 2 },
+  { slug: "marketing-on-a-small-budget", title: "Marketing on a Small Budget", subtitle: "Positioning, channels and measuring what actually works", track: "growing", level: "Foundation", hours: 2 },
+  { slug: "hiring-your-first-people", title: "Hiring Your First People", subtitle: "When to hire, how to hire and how to keep good people", track: "growing", level: "Intermediate", hours: 2 },
+  { slug: "systems-and-delegation", title: "Systems & Delegation", subtitle: "Processes and people that run the business without you", track: "growing", level: "Intermediate", hours: 2 },
+
+  // The Owner's Mindset
+  { slug: "founder-resilience", title: "Founder Resilience", subtitle: "Handle uncertainty, setbacks and pressure without burning out", track: "owner-mindset", level: "Foundation", hours: 2 },
+  { slug: "time-and-focus-for-owners", title: "Time & Focus for Owners", subtitle: "Work on the business, not just in it", track: "owner-mindset", level: "Foundation", hours: 2 },
+
+  // Communication & Influence (additional)
+  { slug: "business-writing-and-email", title: "Business Writing & Email", subtitle: "Clear, persuasive writing that busy people read and act on", track: "communication", level: "Foundation", hours: 2 },
 ];
 
 export const starterPath = [
@@ -71,4 +105,18 @@ export const starterPath = [
   "thinking-like-an-owner",
   "building-a-business-case",
   "negotiation-essentials",
+];
+
+/** Founder Pathway: the courses an owner-entrepreneur should take, in order. */
+export const founderPath = [
+  "idea-to-validated-business",
+  "business-model-fundamentals",
+  "structuring-and-registering",
+  "reading-the-numbers",
+  "bookkeeping-for-owners",
+  "cash-flow-survival",
+  "pricing-for-profit",
+  "sa-tax-for-small-business",
+  "selling-for-founders",
+  "funding-your-business-sa",
 ];

@@ -5,9 +5,9 @@
 export const site = {
   name: "Acumen Academy",
   shortName: "Acumen",
-  tagline: "Business acumen for people who want to make a bigger impact.",
+  tagline: "Practical business skills for professionals and business owners.",
   description:
-    "Practical, scenario-based courses that teach professionals how the business really works: finance, strategy, influence, negotiation and leadership.",
+    "Practical, scenario-based courses that teach professionals and business owners how a business really works: finance, strategy, influence, negotiation, leadership and running your own business.",
   url: process.env.APP_URL ?? "http://localhost:4329",
   supportEmail: "support@acumenacademy.example",
   salesEmail: "teams@acumenacademy.example",

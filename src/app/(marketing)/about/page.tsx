@@ -31,10 +31,10 @@ export default function AboutPage() {
               {site.name} teaches the commercial skills that are rarely taught but always assessed: reading the numbers, weighing trade-offs, building a business case, negotiating, influencing and leading with the bigger picture in mind.
             </p>
             <p>
-              We built it for the engineer who wants their proposal funded, the HR partner who wants a seat at the strategy table, the new manager who suddenly owns a budget, and the specialist who is ready for more responsibility.
+              We built it for the engineer who wants their proposal funded, the HR partner who wants a seat at the strategy table, the new manager who suddenly owns a budget, and the specialist who is ready for more responsibility. And we built it for the founder who has to be the finance department, the salesperson and the boss all at once.
             </p>
             <p>
-              Today that means {s.courses} focused courses across {s.tracks} tracks, priced in rand and designed for South African professionals and teams, though the principles apply anywhere.
+              Today that means {s.courses} focused courses across {s.tracks} tracks, priced in rand and designed for South African professionals, business owners and teams, though the principles apply anywhere.
             </p>
           </div>
         </Container>

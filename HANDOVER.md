@@ -11,9 +11,14 @@ Context for a new Claude Code session continuing this project on the owner's PC.
 - Separate repo `shanuhoosen/praxis` is their **book**. Do not touch it.
 
 ## What the product is
-**Acumen Academy** (working name; change via `site.name` in `src/config/site.ts`) is a paid online training site for **soft skills that build business acumen**, aimed at working professionals in South Africa (ZAR, PayFast, POPIA).
+**Acumen Academy** (working name; change via `site.name` in `src/config/site.ts`) is a paid online training site for **practical business skills**, aimed at working professionals and business owners in South Africa (ZAR, PayFast, POPIA). Repositioned in November 2026 from "soft skills" to "business skills" when the founder courses were added.
 
-- **27 courses in 6 tracks**: How the Business Works, Strategic Thinking, Communication & Influence, Working with People, Execution & Ownership, Growth & Leadership. Course list: `src/content/catalog.ts`.
+- **47 courses in 10 tracks**. Course list: `src/content/catalog.ts`.
+  - The original 27, for professionals: How the Business Works, Strategic Thinking, Communication & Influence, Working with People, Execution & Ownership, Growth & Leadership.
+  - 20 added in November 2026, for owner-entrepreneurs: **Finance for Founders** (9: cash flow, bookkeeping, working capital, SA tax, pricing, budgeting, funding, financial modelling, valuation), **Starting a Business** (4), **Growing the Business** (4), **The Owner's Mindset** (2), plus **Business Writing & Email** in Communication & Influence.
+  - Two ordered paths on the home page: `starterPath` (professionals) and `founderPath` (owners).
+- **Fact review:** the founder courses contain tax, legal and funding facts that date. Each course file opens with a `VOLATILE FACTS` comment; `docs/FOUNDER_COURSES_FACT_REVIEW.md` collects them for a tax practitioner and an attorney to review before launch. Tax figures are for 2026/27 and need a refresh after each February Budget.
+- **Deliberately separate for now:** tool and technical courses (Excel, PowerPoint, AI at work). They need downloadable practice workbooks in the lesson player first.
 - Each course: 4–5 modules, 8–15 lessons, interactive branching **scenarios**, private **reflections**, a 4-question **knowledge check** per module, a 12-question **final assessment** (70% pass), and a **certificate** on completion. About 190k words in total; all courses pass `npm run validate:content`.
 - **Pricing** (`src/config/site.ts`): single course R499 (lifetime), All-Access R2,499 (12 months), Teams R1,999 per seat per year (minimum 5). 14-day refund if less than 25% of the course is completed. The first lesson of each course is a free preview. Coupon `LAUNCH20` = 20% off.
 
@@ -27,7 +32,7 @@ Repo: **github.com/shanuhoosen/LMS**, branch `main`. Everything is committed.
 | Commerce (checkout, coupons, **mock** payments + **PayFast** with signature/ITN verification) | Done; PayFast not yet tested against the live sandbox |
 | Teams (seats, email invites, progress dashboard, CSV) | Done |
 | Admin `/admin` (KPIs, users, grant/revoke access, orders + refunds, coupons, course analytics, teams, leads) | Done |
-| All 27 courses of content | Done |
+| All 47 courses of content (27 original + 20 founder courses) | Done; founder courses need professional fact review |
 
 Testing done in the cloud session:
 - Each workstream ran its own Playwright end-to-end tests: learner (37 steps), commerce (41 steps), and every marketing page at mobile and desktop widths.
@@ -62,6 +67,8 @@ Payments are in **mock mode**: checkout shows "Simulate successful payment". Ema
 
 ## Open items and backlog
 - [ ] **Brand name and domain:** "Acumen Academy" is a placeholder.
+- [ ] **Professional fact review of the founder courses:** a tax practitioner and an attorney work through `docs/FOUNDER_COURSES_FACT_REVIEW.md`. Priorities: the CIPC fees (some from secondary sources), the small-business CGT relief figures, the Small Claims Court limit and the B-BBEE ESD percentages.
+- [ ] **Tool courses (later wave):** add workbook downloads to the lesson player, then build Spreadsheets for Business, Excel for Financial Modelling, Presentations That Get Decisions and AI at Work.
 - [ ] **Legal review** of `/legal/terms`, `/legal/privacy` and `/legal/refunds`. Fill in the company registration number, Information Officer and VAT number.
 - [ ] **PayFast sandbox test:** needs a tunnel (cloudflared or ngrok) because PayFast can't reach localhost. Steps are in README.md.
 - [ ] **Real email:** add a Resend API key and verify the sending domain.

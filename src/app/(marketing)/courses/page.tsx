@@ -21,8 +21,8 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const track = getTrack(one(sp.track));
   const s = catalogStats();
   return {
-    title: track ? `${track.title} courses` : "Business acumen courses",
-    description: track ? track.blurb : `Browse ${s.courses} practical, scenario-based courses in ${s.tracks} tracks: finance, strategy, communication, negotiation, execution and leadership.`,
+    title: track ? `${track.title} courses` : "Business skills courses",
+    description: track ? track.blurb : `Browse ${s.courses} practical, scenario-based courses in ${s.tracks} tracks: finance, strategy, communication, negotiation, leadership and running your own business.`,
     alternates: { canonical: track ? `/courses?track=${track.id}` : "/courses" },
   };
 }

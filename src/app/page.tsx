@@ -1,10 +1,10 @@
 // OWNER: marketing workstream. Home page.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Award, BarChart3, BookOpen, Briefcase, Check, Compass, FileCheck2, LineChart, MessagesSquare, Puzzle, Users } from "lucide-react";
+import { ArrowRight, Award, BarChart3, BookOpen, Briefcase, Check, Compass, FileCheck2, LineChart, MessagesSquare, Puzzle, Users, Wallet } from "lucide-react";
 import { site, pricing, formatZar } from "@/config/site";
 import { getCourse, listCourses, tracks } from "@/lib/catalog";
-import { starterPath } from "@/content/catalog";
+import { founderPath, starterPath } from "@/content/catalog";
 import { ButtonLink, Container } from "@/components/ui";
 import { CourseCard, LevelPill } from "@/components/marketing/CourseCard";
 import { HeroVisual } from "@/components/marketing/HeroVisual";
@@ -16,7 +16,7 @@ import { catalogStats, vatNote } from "@/components/marketing/catalog-helpers";
 import { getFaqCategories } from "@/components/marketing/faq-data";
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.name}: Business acumen courses for professionals` },
+  title: { absolute: `${site.name}: Practical business skills for professionals and owners` },
   description: site.description,
   alternates: { canonical: "/" },
 };
@@ -25,8 +25,11 @@ export default function HomePage() {
   const stats = catalogStats();
   const all = listCourses();
   const featured = all.filter((c) => c.featured);
-  const path = starterPath.map((s) => getCourse(s)).filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const toCourses = (slugs: string[]) => slugs.map((s) => getCourse(s)).filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const path = toCourses(starterPath);
   const pathHours = path.reduce((n, c) => n + c.hours, 0);
+  const fPath = toCourses(founderPath);
+  const fPathHours = fPath.reduce((n, c) => n + c.hours, 0);
   const faqs = getFaqCategories().flatMap((c) => c.items);
   const faqTeaser = [faqs.find((f) => f.q.startsWith("What exactly")), faqs.find((f) => f.q.startsWith("Do I need")), faqs.find((f) => f.q.startsWith("Do I get a certificate")), faqs.find((f) => f.q.startsWith("How can I pay"))].filter((f): f is NonNullable<typeof f> => Boolean(f));
 
@@ -63,14 +66,14 @@ export default function HomePage() {
         <Container className="grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:py-28">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-ink-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden /> Business acumen for every professional
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-400" aria-hidden /> Business skills for professionals and owners
             </p>
             <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl">
               Understand the business.{" "}
               <span className="bg-gradient-to-r from-brand-300 via-brand-400 to-brand-500 bg-clip-text text-transparent">Multiply your impact.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-200">
-              Practical, scenario-based courses that show you how your organisation really makes money, and how to make the decisions, proposals and trade-offs that leaders say yes to.
+              Practical, scenario-based courses that show you how a business really makes money, whether you work in one or run your own, and how to make the decisions, proposals and trade-offs that move it forward.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/courses" size="lg">Browse courses <ArrowRight className="h-4 w-4" aria-hidden /></ButtonLink>
@@ -116,6 +119,7 @@ export default function HomePage() {
               { icon: MessagesSquare, problem: "“My proposals don't get approved.”", outcome: "Build a business case in terms of outcomes, cost and value that decision-makers can say yes to." },
               { icon: Compass, problem: "“Everything feels like a priority.”", outcome: "Weigh trade-offs and opportunity cost like an owner, and explain why you chose what you chose." },
               { icon: Users, problem: "“I can't get other teams on board.”", outcome: "Map stakeholders, negotiate on interests and influence without formal authority." },
+              { icon: Wallet, problem: "“I run my own business, and the numbers keep me up at night.”", outcome: "Forecast cash, price for profit, keep clean books and stay on top of SARS." },
             ].map((r) => (
               <div key={r.problem} className="flex gap-4 rounded-2xl border border-ink-100 bg-white p-5 shadow-sm">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><r.icon className="h-5 w-5" aria-hidden /></span>
@@ -174,7 +178,7 @@ export default function HomePage() {
       <section className="py-20 sm:py-28">
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <SectionHeading eyebrow={`${stats.tracks} tracks · ${stats.courses} courses`} title="Everything a commercially sharp professional needs" />
+            <SectionHeading eyebrow={`${stats.tracks} tracks · ${stats.courses} courses`} title="Everything a commercially sharp professional or owner needs" />
             <Link href="/courses" className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-800">
               View all courses <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
@@ -213,35 +217,23 @@ export default function HomePage() {
 
       {/* STARTER PATH */}
       {path.length > 0 && (
-        <section className="py-20 sm:py-28">
-          <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <SectionHeading eyebrow="Not sure where to begin?" title="The starter path">
-                <p>Six courses, in order, that take you from &ldquo;how does this company make money?&rdquo; to negotiating and pitching with commercial confidence. About {pathHours} hours in total.</p>
-              </SectionHeading>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="/checkout?product=all-access" size="lg">Get All-Access</ButtonLink>
-                <ButtonLink href={`/courses/${path[0]!.slug}`} size="lg" variant="secondary">Start with course 1</ButtonLink>
-              </div>
-            </div>
-            <ol className="relative space-y-4 before:absolute before:bottom-6 before:left-[22px] before:top-6 before:w-px before:bg-ink-200">
-              {path.map((c, i) => (
-                <li key={c.slug} className="relative">
-                  <Link href={`/courses/${c.slug}`} className="group flex items-start gap-5 rounded-2xl p-2 transition hover:bg-ink-50">
-                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white bg-ink-950 font-display text-lg font-semibold text-brand-300 shadow ring-1 ring-ink-200">{i + 1}</span>
-                    <span className="min-w-0 flex-1 pt-1">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-ink-950 group-hover:text-brand-700">{c.title}</span>
-                        <LevelPill level={c.level} />
-                      </span>
-                      <span className="mt-1 block text-sm text-ink-600">{c.subtitle} · {c.hours} hours</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </Container>
-        </section>
+        <PathSection
+          courses={path}
+          eyebrow="Not sure where to begin?"
+          title="The starter path"
+          intro={<>Six courses, in order, that take you from &ldquo;how does this company make money?&rdquo; to negotiating and pitching with commercial confidence. About {pathHours} hours in total.</>}
+        />
+      )}
+
+      {/* FOUNDER PATHWAY */}
+      {fPath.length > 0 && (
+        <PathSection
+          courses={fPath}
+          eyebrow="Running your own business?"
+          title="The Founder Pathway"
+          intro={<>Ten courses, in order, that take you from a tested idea to a properly registered business with clean books, healthy cash flow, profitable prices, sorted tax and a plan for funding. About {fPathHours} hours in total.</>}
+          tinted
+        />
       )}
 
       {/* TEAMS */}
@@ -320,5 +312,41 @@ export default function HomePage() {
         </Container>
       </section>
     </>
+  );
+}
+
+type PathCourse = NonNullable<ReturnType<typeof getCourse>>;
+
+function PathSection({ courses, eyebrow, title, intro, tinted = false }: { courses: PathCourse[]; eyebrow: string; title: string; intro: React.ReactNode; tinted?: boolean }) {
+  return (
+    <section className={tinted ? "bg-ink-50/70 py-20 sm:py-28" : "py-20 sm:py-28"}>
+      <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeading eyebrow={eyebrow} title={title}>
+            <p>{intro}</p>
+          </SectionHeading>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/checkout?product=all-access" size="lg">Get All-Access</ButtonLink>
+            <ButtonLink href={`/courses/${courses[0]!.slug}`} size="lg" variant="secondary">Start with course 1</ButtonLink>
+          </div>
+        </div>
+        <ol className="relative space-y-4 before:absolute before:bottom-6 before:left-[22px] before:top-6 before:w-px before:bg-ink-200">
+          {courses.map((c, i) => (
+            <li key={c.slug} className="relative">
+              <Link href={`/courses/${c.slug}`} className={`group flex items-start gap-5 rounded-2xl p-2 transition ${tinted ? "hover:bg-white" : "hover:bg-ink-50"}`}>
+                <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white bg-ink-950 font-display text-lg font-semibold text-brand-300 shadow ring-1 ring-ink-200">{i + 1}</span>
+                <span className="min-w-0 flex-1 pt-1">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-ink-950 group-hover:text-brand-700">{c.title}</span>
+                    <LevelPill level={c.level} />
+                  </span>
+                  <span className="mt-1 block text-sm text-ink-600">{c.subtitle} · {c.hours} hours</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
   );
 }

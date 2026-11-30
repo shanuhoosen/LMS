@@ -19,7 +19,11 @@ export function getFaqCategories(): FaqCategory[] {
         },
         {
           q: "Do I need a finance or business degree?",
-          a: "No. The courses are written for professionals in any function: engineering, operations, marketing, HR, sales, design and more. Foundation courses assume no prior knowledge and explain every term in plain language.",
+          a: "No. The courses are written for professionals in any function: engineering, operations, marketing, HR, sales, design and more, and for people running or starting their own business. Foundation courses assume no prior knowledge and explain every term in plain language.",
+        },
+        {
+          q: "Are there courses for business owners and entrepreneurs?",
+          a: "Yes. Four tracks are built for owners: Finance for Founders (cash flow, bookkeeping, tax, pricing, budgeting, funding and valuation), Starting a Business, Growing the Business and The Owner's Mindset. The Founder Pathway on the home page puts the most useful ten in order. Courses on tax and law are general education, not professional advice for your situation.",
         },
         {
           q: "How are the courses structured?",
@@ -31,7 +35,7 @@ export function getFaqCategories(): FaqCategory[] {
         },
         {
           q: "Where should I start?",
-          a: "If you're new to the topic, start with Business Model Fundamentals and Reading the Numbers, then follow the recommended starter path on the courses page. Each course is labelled Foundation, Intermediate or Advanced.",
+          a: "If you're new to the topic, start with Business Model Fundamentals and Reading the Numbers, then follow the recommended starter path on the home page. If you run your own business, follow the Founder Pathway instead. Each course is labelled Foundation, Intermediate or Advanced.",
         },
         {
           q: "Can I try a course before I buy?",

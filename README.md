@@ -1,6 +1,6 @@
 # Acumen Academy
 
-A business-acumen soft-skills learning platform: **27 scenario-based courses across 6 tracks**, with
+A practical business-skills learning platform for professionals and business owners: **47 scenario-based courses across 10 tracks**, with
 single-course purchases, an annual All-Access Pass, team seats, certificates and an admin back office.
 Built for the South African market: prices in ZAR, PayFast payments and a POPIA-aligned privacy policy.
 

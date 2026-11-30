@@ -1,8 +1,8 @@
 // OWNER: marketing workstream.
-import { Building2, Compass, Megaphone, Users, Target, TrendingUp, BookOpen, type LucideIcon } from "lucide-react";
+import { Building2, Compass, Megaphone, Users, Target, TrendingUp, Wallet, Rocket, Sprout, Brain, BookOpen, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const icons: Record<string, LucideIcon> = { Building2, Compass, Megaphone, Users, Target, TrendingUp };
+const icons: Record<string, LucideIcon> = { Building2, Compass, Megaphone, Users, Target, TrendingUp, Wallet, Rocket, Sprout, Brain };
 
 /** Per-track colour treatment. Full class names so Tailwind can see them. */
 export const trackTheme: Record<string, { chip: string; ring: string; gradient: string; text: string }> = {
@@ -12,6 +12,10 @@ export const trackTheme: Record<string, { chip: string; ring: string; gradient: 
   people: { chip: "bg-rose-100 text-rose-800", ring: "ring-rose-200", gradient: "from-rose-400 to-pink-600", text: "text-rose-700" },
   execution: { chip: "bg-emerald-100 text-emerald-800", ring: "ring-emerald-200", gradient: "from-emerald-400 to-green-600", text: "text-emerald-700" },
   leadership: { chip: "bg-violet-100 text-violet-800", ring: "ring-violet-200", gradient: "from-violet-400 to-purple-600", text: "text-violet-700" },
+  "founder-finance": { chip: "bg-sky-100 text-sky-800", ring: "ring-sky-200", gradient: "from-sky-400 to-blue-600", text: "text-sky-700" },
+  starting: { chip: "bg-orange-100 text-orange-800", ring: "ring-orange-200", gradient: "from-orange-400 to-red-500", text: "text-orange-700" },
+  growing: { chip: "bg-lime-100 text-lime-800", ring: "ring-lime-200", gradient: "from-lime-500 to-green-600", text: "text-lime-700" },
+  "owner-mindset": { chip: "bg-fuchsia-100 text-fuchsia-800", ring: "ring-fuchsia-200", gradient: "from-fuchsia-400 to-purple-600", text: "text-fuchsia-700" },
 };
 
 const fallbackTheme = { chip: "bg-ink-100 text-ink-800", ring: "ring-ink-200", gradient: "from-ink-400 to-ink-600", text: "text-ink-700" };
